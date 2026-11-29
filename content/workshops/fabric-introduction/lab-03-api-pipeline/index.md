@@ -11,11 +11,11 @@ The **Bronze layer** is the first stage of our workshop. Here, we’ll call the 
 
 ## Exploring the API
 
-The interactive [API documentation](https://fabric-workshop-api.agreeablebeach-0b5e9550.uksouth.azurecontainerapps.io/docs) describes the available endpoints. This training API is public and does not require authentication. The API has endpoints for [products](https://fabric-workshop-api.agreeablebeach-0b5e9550.uksouth.azurecontainerapps.io/products), [customers](https://fabric-workshop-api.agreeablebeach-0b5e9550.uksouth.azurecontainerapps.io/customers), and [orders](https://fabric-workshop-api.agreeablebeach-0b5e9550.uksouth.azurecontainerapps.io/orders). 
+The interactive [API documentation](https://salesapi.hatfullofdata.blog/docs) describes the available endpoints. This training API is public and does not require authentication. The API has endpoints for [products](https://salesapi.hatfullofdata.blog/docs/products), [customers](https://salesapi.hatfullofdata.blog/docs/customers), and [orders](https://salesapi.hatfullofdata.blog/docs/orders). 
 
 ### Base URL
 ```
-https://fabric-workshop-api.agreeablebeach-0b5e9550.uksouth.azurecontainerapps.io/
+https://salesapi.hatfullofdata.blog/docs/
 ```
 
 ![The API docs page](apidocs.png)
