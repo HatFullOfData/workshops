@@ -16,7 +16,4 @@ In this lab, we will bring the parts built in previous labs together in pipeline
 ## Exercise - Build the Customers process
 
 
-## Master Pipeline to orchestrate
-
-
 ## Resources
