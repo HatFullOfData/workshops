@@ -85,6 +85,7 @@ Items created in earlier labs, for cross-referencing:
 
 | Item | Name |
 |---|---|
+| Lakehouse / Warehouse (Lab 2) | Unique per learner, e.g. `LGB_Workshop_Lakehouse`, `LGB_Workshop_Warehouse` |
 | Pipelines (Lab 3) | `Products_Pipeline`, `Customers_Pipeline`, `Orders_Pipeline` |
 | Copy activities (Lab 3) | `Get Products JSON file`, `Customer JSON file`, `Order JSON file` |
 | Lakehouse files (Lab 3) | `products.json`, `customers.json`, `orders.json` in **Files** |
@@ -92,5 +93,7 @@ Items created in earlier labs, for cross-referencing:
 | Dataflow (Lab 5) | `Orders Data flow` (query renamed `Orders`) |
 | Silver tables | `products`, `orders`, `customers` in the `dbo` schema |
 | Pipeline activities (Lab 6) | `Silver Products` (notebook), `Orders Silver Transformations` (dataflow) |
+| Saved SQL query (Lab 7) | `Active Products` (lakehouse SQL endpoint) |
+| Warehouse views (Lab 7) | `vw_customers`, `vw_products`, `vw_orders`, `vw_orderlines` in `dbo` |
 
 Update this table when a new lab creates named items.

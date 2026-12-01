@@ -5,17 +5,167 @@ weight = 70
 
 ## Introduction
 
-In this lab, we will explore the different ways we can use SQL to query the data.
+In the previous labs, you loaded cleaned data into your lakehouse: the `products`, `customers`, and `orders` tables in the `dbo` schema. In this lab, we will explore that data using SQL. First in the lakehouse through its **SQL analytics endpoint**, and then from the warehouse, which can query the lakehouse directly. Finally, we will create the views that the Gold layer transformations will use in the next lab.
+
+This is not a course to learn SQL, so the queries are kept simple and any longer ones are provided for you to copy and paste.
+
+## Explore the Lakehouse Tables
+
+Before writing any SQL, have a look at the tables the previous labs created.
+
+> [!NOTE]Instructions
+> 1. Open the workspace and select the **Store data** task to show just the lakehouse.
+> 1. Open the lakehouse.
+> 1. Expand **Tables**, then expand `dbo`. You should see your three tables.
+> 1. If the tables are missing, open the **...** menu on `dbo` and select **Refresh**.
+> 1. Select a table to see the data inside it.
 
 ## Lakehouse SQL Endpoint
 
+Browsing a table shows the data, but that is not SQL. The lakehouse has a SQL analytics endpoint, a view of the same data that lets you run SQL queries.
+
+> [!NOTE]Instructions
+> 1. In the top-right corner of the lakehouse, drop down the arrow next to **Analyze data with**.
+> 1. Select **SQL analytics endpoint**.
+> 1. In the Explorer pane, expand **Schemas**, then `dbo`, then **Tables**, to see the three tables.
+> 1. On the `customers` table, open the **...** menu, hover over **New SQL query**, and select **SELECT TOP 100**.
+
+A query window opens, named something like `SQL query 1`, with a short query written for you, and it runs automatically so the data appears below. The code selects the **TOP 100** rows, lists the field names, and reads **FROM** `dbo.customers` — `dbo` is the schema name and `customers` is the table name.
+
+## Filtering with a WHERE Clause
+
+Repeat the same steps on the `products` table to generate its query. Running it returns 22 rows. Now add a filter to the query.
+
+> [!NOTE]Instructions
+> 1. On the `products` table, open the **...** menu and select **New SQL query** > **SELECT TOP 100**.
+> 1. Run the query and note the row count: 22 rows.
+> 1. Add a new line at the bottom of the query: `WHERE Active = 1`.
+> 1. Select **Run**.
+
+The results are now filtered to the active products, returning 20 rows.
+
+## Saving Queries
+
+Every query you run is kept, and renaming the useful ones is a handy way to build up a library of SQL you want to keep.
+
+> [!NOTE]Instructions
+> 1. In the Explorer pane, scroll down to **Queries** and expand **My queries**. Each query you have run is listed.
+> 1. On the query with the `WHERE` clause, open the **...** menu and select **Rename**.
+> 1. Rename it `Active Products`.
+
+## Joining Tables
+
+More complicated SQL also works here: joins, grouping, aggregates, and so on. As an example, this query returns the total value of delivered orders for each customer. It joins `customers` to `orders` where the customer number matches the customer ID, filters to orders with a status of delivered, and groups the rows so the order values can be summed.
+
+> [!NOTE]Instructions
+> 1. On the ribbon, select **New SQL query**.
+> 1. Copy and paste the query below.
+> 1. Select **Run**.
+
+```sql
+SELECT 
+	cust.[Cust_Number],
+	cust.[Customer],
+	SUM(ord.Quantity*ord.UnitPrice) as TotalSales
+FROM [dbo].[Customers] as cust
+JOIN [dbo].[Orders] as ord on cust.Cust_Number = ord.CustomerID
+WHERE ord.Status = 'delivered'
+GROUP BY 
+	cust.[Cust_Number],
+	cust.[Customer];
+```
+
+The results show each customer with a total sales column.
+
+> [!NOTE]
+> The SQL analytics endpoint is **read only**. You can query the lakehouse tables, but you cannot create or delete tables or update data from here.
 
 ## Warehouse Queries
 
+Now let's move to the warehouse, which supports both reading and writing. First copy the customers query from the SQL endpoint, without the `TOP 100`, so it returns every row.
+
+> [!NOTE]Instructions
+> 1. In the SQL endpoint, open your customers query and remove `TOP 100` from the `SELECT` line.
+> 1. Run it to check it still works, then copy the SQL.
+> 1. Return to the workspace, select the **Gold Layer** task, and open the warehouse.
+
+The warehouse drops you straight into a SQL view. Expanding **Schemas** > `dbo` > **Tables** shows there are no tables, because we have not created any here yet. There is no data in the warehouse to query — but we can query the lakehouse from the warehouse.
+
+> [!NOTE]Instructions
+> 1. On the **Home** ribbon, select **New SQL query**.
+> 1. Paste in the customers query you copied.
+> 1. On the `FROM` line, add the name of your lakehouse and a dot before `dbo.customers`, for example `LGB_Workshop_Lakehouse.dbo.customers`.
+> 1. Select **Run**.
+
+The customers table from the lakehouse appears, even though the warehouse has no tables of its own. This three-part naming (`item.schema.table`) is a cross-database query, and it is what lets the Gold layer build on the Silver data without copying it first.
 
 ## Creating Views
 
+The customers data is already clean, so we can wrap that query up as a view in the warehouse. The next lab will use these views to build the Gold layer.
 
-## Creating Stored Procedures
+> [!NOTE]Instructions
+> 1. Highlight the query text that just ran successfully.
+> 1. On the ribbon above the query, select **Save as view**.
+> 1. Keep the `dbo` schema and name the view `vw_customers`.
+> 1. Review the generated SQL statement that will create the view, then select **OK**.
+> 1. In the Explorer pane, expand **Views** to see `vw_customers`.
+> 1. Select the view to open its panel, showing the fields and other details.
+> 1. Select **Data preview** (rather than **Overview**) to see the data.
+
+The `vw_` prefix keeps view names distinct from table names. We will eventually create a `customers` table in the Gold layer, so the views need to be named differently.
+
+## Exercise - Create the Remaining Views
+
+The next lab needs views for customers, products, orders, and order lines. You have already created `vw_customers`; use the SQL below to create the rest.
+
+> [!NOTE]Exercise
+> Using the warehouse SQL editor, copy the following SQL and replace the LAKEHOUSE_NAME to match yours 
+> Then check the SQL works before creating the three views `vw_products`, `vw_orders`, and `vw_orderlines`. 
+> Finally check all four views appear under **Views** in the Explorer pane and show the data you expect.
 
 
+### vw_products
+```sql
+SELECT 
+	[Product_ID],
+	[Product],
+	[Category],
+	[Base_Price],
+	Case
+		WHEN Active = 1 THEN 'Active'
+		ELSE 'Inactive'
+	END AS Product_Status
+FROM <LAKEHOUSE_NAME>.[dbo].[products]
+```
+
+### vw_Orders
+```sql
+SELECT DISTINCT 
+	[OrderID],
+	[OrderDate],
+	[CustomerID] as Cust_Number,
+	[Status]
+FROM <LAKEHOUSE_NAME>.[dbo].[Orders]
+```
+
+### vw_Order_Lines
+```sql
+SELECT 
+	[OrderID],
+	[LineNumber],
+	[ProductID],
+	[Quantity],
+	[UnitPrice]
+FROM <LAKEHOUSE_NAME>.[dbo].[Orders]
+```
+
+## Lab 7 Complete
+
+You should now be comfortable querying the lakehouse through its SQL analytics endpoint, including saving useful queries, and you have seen that the endpoint is read only. Your warehouse contains four views — `vw_customers`, `vw_products`, `vw_orders`, and `vw_orderlines` — each querying the Silver tables in the lakehouse using three-part names. The next lab uses these views to build the Gold layer.
+
+## Useful References
+
+- [Microsoft Learn - What is the SQL analytics endpoint for a lakehouse?](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint?wt.mc_id=DX-MVP-5003563)
+- [Microsoft Learn - Query using the SQL query editor](https://learn.microsoft.com/en-us/fabric/data-warehouse/sql-query-editor?wt.mc_id=DX-MVP-5003563)
+- [Microsoft Learn - Query the Warehouse or SQL analytics endpoint](https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse?wt.mc_id=DX-MVP-5003563)
+- [Microsoft Learn - CREATE VIEW (Transact-SQL)](https://learn.microsoft.com/en-us/sql/t-sql/statements/create-view-transact-sql?wt.mc_id=DX-MVP-5003563)
