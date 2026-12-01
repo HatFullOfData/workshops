@@ -7,4 +7,10 @@ weight = 100
 
 This optional section explores agents in Microsoft Fabric.
 
-Content coming soon.
+## Semantic Model Agent
+
+
+## Warehouse Agent
+
+
+## Copilot Capacity

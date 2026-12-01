@@ -7,4 +7,18 @@ weight = 90
 
 In this lab, you’ll create a semantic model from the prepared data.
 
-Content coming soon.
+## Create Semantic Model
+
+
+## Adding Measures
+
+
+## Adding Report
+
+
+## Direct Lake vs Import and Direct Query
+
+
+## Editing the Model
+
+

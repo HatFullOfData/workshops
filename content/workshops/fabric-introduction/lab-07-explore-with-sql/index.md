@@ -5,6 +5,17 @@ weight = 70
 
 ## Introduction
 
-In this lab, you’ll explore data in Fabric using SQL.
+In this lab, we will explore the different ways we can use SQL to query the data.
 
-Content coming soon.
+## Lakehouse SQL Endpoint
+
+
+## Warehouse Queries
+
+
+## Creating Views
+
+
+## Creating Stored Procedures
+
+

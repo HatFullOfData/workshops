@@ -7,4 +7,16 @@ weight = 80
 
 In this lab, you’ll transform data into the Gold layer for reporting and analysis.
 
-Content coming soon.
+## Copy Job
+
+
+## Execute SQL in Notebook
+
+
+## Execute SQL in Pipeline
+
+
+## Complete Bronze to Gold Pipelines
+
+
+## Resources
