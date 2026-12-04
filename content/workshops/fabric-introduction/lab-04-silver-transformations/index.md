@@ -5,7 +5,7 @@ weight = 40
 
 ## Introduction
 
-In the previous lab, you copied the products API response into your lakehouse as `Files/products.json`. In this lab, you’ll use a Fabric notebook to explore and clean that JSON data, then save the refined result as a Delta table named `products`.
+In the previous lab, you copied the products API response into your lakehouse as `Files/products.json`. In this lab, you’ll use a Fabric notebook to explore and clean that JSON data, then save the refined result as a Delta table named `Products`.
 
 This is the **Silver layer** of our medallion architecture: data is refined from its original Bronze form so it is easier to use in later analysis. You’ll use Spark to read and write the data, and Data Wrangler to create cleaning steps without writing them all by hand.
 
@@ -184,12 +184,12 @@ Run the cell and confirm that the displayed DataFrame contains the five columns 
 Add a Markdown cell with the heading `## Write data to table`, then add and run this code cell:
 
 ```
-df_clean.write.format("delta").mode("overwrite").option("overwriteSchema", "true").save("Tables/dbo/products")
+df_clean.write.format("delta").mode("overwrite").option("overwriteSchema", "true").save("Tables/dbo/Products")
 ```
 
 This writes the cleaned DataFrame as a Delta table in the attached lakehouse. The overwrite mode replaces the table if you rerun the notebook, rather than appending duplicate rows. The overwriteSchema will allow you to make column name or datatype changes.
 
-Open the lakehouse and refresh **Tables** if needed. Open the `products` table and check that the cleaned columns and values are present.
+Open the lakehouse and refresh **Tables** if needed. Open the `Products` table and check that the cleaned columns and values are present.
 
 ![The save code block and the table in the lakehouse](<save data.png>)
 
@@ -209,7 +209,7 @@ Re-run all the notebook and the table should now be correct.
 
 ## Lab 4 Complete
 
-You should now have a `Products Silver Notebook` in your workspace and a `products` Delta table in your lakehouse. The table contains the cleaned product data, with a decimal `Base_Price` and columns in the intended order.
+You should now have a `Products Silver Notebook` in your workspace and a `Products` Delta table in your lakehouse. The table contains the cleaned product data, with a decimal `Base_Price` and columns in the intended order.
 
 ## Useful References
 

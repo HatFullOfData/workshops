@@ -91,11 +91,11 @@ Items created in earlier labs, for cross-referencing:
 | Lakehouse files (Lab 3) | `products.json`, `customers.json`, `orders.json` in **Files** |
 | Notebook (Lab 4) | `Products_Silver_Notebook` |
 | Dataflow (Lab 5) | `Orders Data flow` (query renamed `Orders`) |
-| Silver tables | `products`, `orders`, `customers` in the `dbo` schema |
+| Silver tables | `Products`, `Orders`, `Customers` in the `dbo` schema |
 | Pipeline activities (Lab 6) | `Silver Products` (notebook), `Orders Silver Transformations` (dataflow) |
 | Saved SQL query (Lab 7) | `Active Products` (lakehouse SQL endpoint) |
-| Warehouse views (Lab 7) | `vw_customers`, `vw_products`, `vw_orders`, `vw_orderlines` in `dbo` |
-| Warehouse tables (Lab 8) | `customers`, `orders`, `orderlines`, `products` in `dbo` |
+| Warehouse views (Lab 7) | `vw_Customers`, `vw_Products`, `vw_Orders`, `vw_OrderLines` in `dbo` |
+| Warehouse tables (Lab 8) | `Customers`, `Orders`, `OrderLines`, `Products` in `dbo` |
 | Pipeline activities (Lab 8) | `Customers Gold` (script), `Gold Orders` (copy data) |
 
 Update this table when a new lab creates named items.

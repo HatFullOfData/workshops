@@ -37,22 +37,22 @@ The tables are empty for now.
 
 ## Prepare the Customer Load SQL
 
-First, test a SQL statement that clears the customers table and reloads it from the `vw_customers` view. The target columns must match the view’s columns and order because this query selects all columns.
+First, test a SQL statement that clears the customers table and reloads it from the `vw_Customers` view. The target columns must match the view’s columns and order because this query selects all columns.
 
 > [!NOTE]Instructions
 > 1. In the warehouse SQL editor, select **New SQL query**.
 > 1. Enter the SQL code from below
 > 1. Select **Run** and check the messages for the number of records affected.
-> 1. Open `dbo.customers` and select **Data preview** to confirm the rows were loaded.
+> 1. Open `dbo.Customers` and select **Data preview** to confirm the rows were loaded.
 
 
 ```sql
 -- Clear the table
-TRUNCATE TABLE dbo.customers;
+TRUNCATE TABLE dbo.Customers;
 
 -- Load data from the view
-INSERT INTO dbo.customers
-SELECT * FROM dbo.vw_customers;
+INSERT INTO dbo.Customers
+SELECT * FROM dbo.vw_Customers;
 ```
 
 The `TRUNCATE TABLE` statement makes each run a full refresh: it clears existing rows before inserting the latest view data. This means we have a script that works, we can do a test run and make sure that the table only contains one copy of the data
@@ -70,7 +70,7 @@ Add a SQL Script activity to `Customers_Pipeline` so the customer table is refre
 > 1. Click the edit button next to the Script to open the code editor
 > 1. Enter the SQL you tested above and click OK to close the script editor
 > 1. On the **Home** ribbon, select **Save**, then select **Run**.
-> 1. Once complete, check `dbo.customers` in the warehouse to verify it contains data.
+> 1. Once complete, check `dbo.Customers` in the warehouse to verify it contains data.
 
 ![Screenshots of the above instructions](<script activity.png>)
 
@@ -84,17 +84,17 @@ For orders, we will use a Copy data activity to copy rows from the warehouse vie
 > 1. Connect the green success connector from the existing `Silver Orders` activity to the Copy data activity.
 > 1. On the **General** tab, name the activity `Gold Orders`.
 > 1. On the **Source** tab, select **Browse all** and choose your warehouse. 
-> 1. Select `dbo.vw_orders` as the source table.
+> 1. Select `dbo.vw_Orders` as the source table.
 
 ![Screenshots of the above instructions](<copy data source.png>)
 
 > [!NOTE]Instructions
 > 1. On the **Destination** tab, for connection select **Browse all**, and choose your warehouse
-> 1. Select `dbo.orders` as the destination table.
+> 1. Select `dbo.Orders` as the destination table.
 > 1. Write behaviour options do not include overwrite, so select Insert
 > 1. Expand Advanced and put `TRUNCATE TABLE dbo.Orders` into Pre-copy script so the table is cleared before the insert.
 > 1. Import the schemas on the **Mapping** tab and check that the source columns map to the matching destination columns.
-> 1. Select **Save**, then **Run**. Confirm the pipeline succeeds and check the rows in `dbo.orders`.
+> 1. Select **Save**, then **Run**. Confirm the pipeline succeeds and check the rows in `dbo.Orders`.
 
 ![Screenshots of the above instructions](<copy data destination.png>)
 
@@ -109,8 +109,8 @@ Instead of **Insert** with a `TRUNCATE TABLE` pre-copy script, you can choose **
 Use the two loading patterns from this lab to load the remaining views into the Gold tables.
 
 > [!NOTE]Exercise
-> 1. In `Orders_Pipeline`, add an activity after `Silver Orders` to load `dbo.vw_orderlines` into `dbo.orderlines`. Use either a SQL Script or Copy data activity.
-> 1. In `Products_Pipeline`, add an activity after `Silver Products` to load `dbo.vw_products` into `dbo.products`. Use either a SQL Script or Copy data activity.
+> 1. In `Orders_Pipeline`, add an activity after `Silver Orders` to load `dbo.vw_OrderLines` into `dbo.OrderLines`. Use either a SQL Script or Copy data activity.
+> 1. In `Products_Pipeline`, add an activity after `Silver Products` to load `dbo.vw_Products` into `dbo.Products`. Use either a SQL Script or Copy data activity.
 > 1. Save and run the pipelines, then check that the order-line and product tables contain data.
 > 1. Run the pipelines again to make sure data is not duplicated
 
@@ -118,7 +118,7 @@ If you want an extra challenge, try implementing one of the loads with a noteboo
 
 ## Lab 8 Complete
 
-Your warehouse should contain populated `dbo.customers`, `dbo.orders`, `dbo.orderlines`, and `dbo.products` tables. The pipelines now carry the data from the Bronze files through their Silver transformations and into the Gold tables, ready for the semantic model in Lab 9.
+Your warehouse should contain populated `dbo.Customers`, `dbo.Orders`, `dbo.OrderLines`, and `dbo.Products` tables. The pipelines now carry the data from the Bronze files through their Silver transformations and into the Gold tables, ready for the semantic model in Lab 9.
 
 ## Useful References
 

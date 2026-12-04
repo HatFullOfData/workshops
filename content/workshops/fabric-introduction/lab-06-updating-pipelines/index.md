@@ -35,7 +35,7 @@ Next, configure the notebook activity to run the notebook created in Lab 4.
 
 ![screenshots of the instructions](<produsts save and run.png>)
 
-The run will take a little while as it works through all the activities. When it finishes, both activities should show as **Succeeded** in the output pane: the copy data activity refreshes `products.json` in the lakehouse, and the notebook rebuilds the `products` Silver table.
+The run will take a little while as it works through all the activities. When it finishes, both activities should show as **Succeeded** in the output pane: the copy data activity refreshes `products.json` in the lakehouse, and the notebook rebuilds the `Products` Silver table.
 
 ![Successful run of the pipeline showing green ticks on the copy data and the notebook activity](<product final.png>)
 
@@ -64,7 +64,7 @@ Now configure the dataflow activity to run the Lab 5 dataflow.
 
 ![screenshots of the instructions](<orders settings and run.png>)
 
-Dataflow runs can take a few minutes, so carry on with the exercise below while it runs. When it completes, both activities should show as **Succeeded**. This means the copy data activity refreshed `orders.json` and the dataflow rebuilt the `orders` Silver table.
+Dataflow runs can take a few minutes, so carry on with the exercise below while it runs. When it completes, both activities should show as **Succeeded**. This means the copy data activity refreshed `orders.json` and the dataflow rebuilt the `Orders` Silver table.
 
 ![Instructions screenshots](<orders final.png>)
 
@@ -72,7 +72,7 @@ Dataflow runs can take a few minutes, so carry on with the exercise below while 
 
 We have updated the products and orders pipelines, but in Lab 3 you also brought a customers file into the lakehouse as `customers.json`. The exercise is to build the Silver transformation for customers and add it into the pipeline:
 
-- Create either a **notebook** or a **dataflow** that reads `customers.json` and write a customers table
+- Create either a **notebook** or a **dataflow** that reads `customers.json` and writes a `Customers` table
 - Include the following transformations
   - Rename `Cust Number` to `
   - Split `Location` column on comma + space into `Town` and `Region`
@@ -83,7 +83,7 @@ We have updated the products and orders pipelines, but in Lab 3 you also brought
 
 ## Lab 6 Complete
 
-You should now have three pipelines that each ingest their API data and then run a Silver transformation: `Products_Pipeline` running `Products_Silver_Notebook`, `Orders_Pipeline` running `Orders Data flow`, and `Customers_Pipeline` running your customers notebook or dataflow. The lakehouse should contain `products`, `orders`, and `customers` tables.
+You should now have three pipelines that each ingest their API data and then run a Silver transformation: `Products_Pipeline` running `Products_Silver_Notebook`, `Orders_Pipeline` running `Orders Data flow`, and `Customers_Pipeline` running your customers notebook or dataflow. The lakehouse should contain `Products`, `Orders`, and `Customers` tables.
 
 ## Useful References
 

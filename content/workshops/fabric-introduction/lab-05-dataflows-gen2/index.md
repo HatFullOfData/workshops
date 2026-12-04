@@ -127,11 +127,11 @@ The dataflow shows a running indicator while it refreshes. When the run succeeds
 
 > [!NOTE]Instructions
 > 1. Open the lakehouse.
-> 1. Open the `orders` table and check its columns.
+> 1. Open the `Orders` table and check its columns.
 
 ## Lab 5 Complete
 
-You should now have a dataflow named `Orders Data flow` and an `orders` table in the `dbo` schema of your workshop lakehouse. The table contains the expanded order and order-line data, with detected data types. Orders with multiple lines appear on multiple rows here; the Gold transformation later in the workshop splits the data into two tables.
+You should now have a dataflow named `Orders Data flow` and an `Orders` table in the `dbo` schema of your workshop lakehouse. The table contains the expanded order and order-line data, with detected data types. Orders with multiple lines appear on multiple rows here; the Gold transformation later in the workshop splits the data into two tables.
 
 ## Useful References
 
