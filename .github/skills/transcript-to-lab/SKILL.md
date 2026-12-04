@@ -95,5 +95,7 @@ Items created in earlier labs, for cross-referencing:
 | Pipeline activities (Lab 6) | `Silver Products` (notebook), `Orders Silver Transformations` (dataflow) |
 | Saved SQL query (Lab 7) | `Active Products` (lakehouse SQL endpoint) |
 | Warehouse views (Lab 7) | `vw_customers`, `vw_products`, `vw_orders`, `vw_orderlines` in `dbo` |
+| Warehouse tables (Lab 8) | `customers`, `orders`, `orderlines`, `products` in `dbo` |
+| Pipeline activities (Lab 8) | `Customers Gold` (script), `Gold Orders` (copy data) |
 
 Update this table when a new lab creates named items.
