@@ -1,6 +1,7 @@
 +++
 title = "Lab 9: Semantic Model"
 weight = 90
+draft = true
 +++
 
 ## Introduction

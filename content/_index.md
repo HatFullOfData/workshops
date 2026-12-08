@@ -1,6 +1,6 @@
 +++
 title = "Hat Full of Data Workshops"
-description = "Hands-on learning at public conferences with Hat Full of Data."
+description = "Hands-on learning workshops with Hat Full of Data."
 +++
 
-Content to be added.
+These are the notes for hands on workshops written by Laura Graham-Brown.

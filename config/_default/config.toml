@@ -15,7 +15,7 @@ title = "Hat Full of Data Workshops"
     favicon = "img/favicon.png"
 
     [params.sidebar]
-        subtitle = "Public conference workshops from Hat Full of Data."
+        subtitle = "Workshops written by Laura GB"
         avatar = "img/logo.png"
 
     [params.colorScheme]
