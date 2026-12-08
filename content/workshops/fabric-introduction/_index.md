@@ -1,7 +1,6 @@
 +++
 title = "Fabric Introduction"
 layout = "workshop"
-draft = true
 [cascade]
     hideMetadata = true
 +++
