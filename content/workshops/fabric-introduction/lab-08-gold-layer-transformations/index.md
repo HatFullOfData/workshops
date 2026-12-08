@@ -62,7 +62,7 @@ The `TRUNCATE TABLE` statement makes each run a full refresh: it clears existing
 Add a SQL Script activity to `Customers_Pipeline` so the customer table is refreshed after the existing Silver transformation.
 
 > [!NOTE]Instructions
-> 1. Return to the workspace, select the **Get data** task, and open `Customers_Pipeline`.
+> 1. Return to the workspace, select the **Get Data** task, and open `Customers_Pipeline`.
 > 1. On the **Activities** ribbon, select **Script** to add a Script activity.
 > 1. On the **General** tab, name the activity `Customers Gold`.
 > 1. Connect the green success connector from the existing customer Silver transformation to the Script activity.

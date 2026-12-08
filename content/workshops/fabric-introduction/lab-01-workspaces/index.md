@@ -70,9 +70,9 @@ Task titles and descriptions can be edited to distinguish similar tasks and refl
 In this workshop, you’ll load JSON data, transform it into tables and clean it for reporting. The task flow below represents this process.
 
 > [!NOTE]Exercise
-> Complete the task flow with five connected tasks in this order: **Get data**, **Store data**, **Develop Data**, a second **Store data** task renamed **Gold Layer**, and **Visualize**.
+> Complete the task flow with five connected tasks in this order: **Get data**, **Store data**, a second **Store data** task renamed **Gold Layer**, and **Visualize**.
 
-![Task flow with five connected tasks: Get data, Store data, Develop Data, Gold Layer and Visualize](<Final Taskflow.png>)
+![Task flow with four connected tasks: Get data, Store data, Develop Data, Gold Layer and Visualize](<Final Taskflow.png>)
 
 
 ## Useful References
